@@ -24,14 +24,14 @@ Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH
 <div class="awesome-download">
 <div class="download-info">
 <div class="download-eyebrow">Latest release</div>
-<div class="download-title">v0.4.0 预构建包</div>
+<div class="download-title">v0.5.0 预构建包</div>
 <div class="download-meta">26.7 MB · 2026-11-30 · 无需 clone / 打包</div>
-<a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.4.0" target="_blank" rel="noopener">release notes ↗</a> · <a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases" target="_blank" rel="noopener">所有版本</a>
+<a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.5.0" target="_blank" rel="noopener">release notes ↗</a> · <a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases" target="_blank" rel="noopener">所有版本</a>
 </div>
 <div class="download-actions">
-  <a class="download-btn no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.4.0/awesome-skills-0.4.0.tar.gz" title="下载 awesome-skills-0.4.0.tar.gz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载 .tar.gz</a>
-  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.4.0/awesome-skills-0.4.0.tar.gz.sha256" title="下载 awesome-skills-0.4.0.tar.gz.sha256">SHA-256</a>
-  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.4.0/awesome-skills-0.4.0.zip" title="下载 awesome-skills-0.4.0.zip">.zip</a>
+  <a class="download-btn no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.5.0/awesome-skills-0.5.0.tar.gz" title="下载 awesome-skills-0.5.0.tar.gz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载 .tar.gz</a>
+  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.5.0/awesome-skills-0.5.0.tar.gz.sha256" title="下载 awesome-skills-0.5.0.tar.gz.sha256">SHA-256</a>
+  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.5.0/awesome-skills-0.5.0.zip" title="下载 awesome-skills-0.5.0.zip">.zip</a>
 </div>
 </div>
 <!-- awesome-skills:download:end -->
@@ -123,7 +123,7 @@ skills/<name>/
 覆盖画图、论文阅读、实验分析、前端、MCP、测试和交接这些方向。下面的清单直接取上游 `catalog.json`，描述保留英文原文，方便和仓库里的 `SKILL.md` 对照。
 
 <!-- awesome-skills:catalog:start -->
-> 数据源：[awesome-skills](https://github.com/ZJZ0405/awesome-skills) [`v0.4.0`](https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.4.0) · 最近提交 [`ab6b594`](https://github.com/ZJZ0405/awesome-skills/commit/ab6b5946b321db705c37741c2d00e05c2bfcca7a)（2026-11-30）
+> 数据源：[awesome-skills](https://github.com/ZJZ0405/awesome-skills) [`v0.5.0`](https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.5.0) · 最近提交 [`89507ff`](https://github.com/ZJZ0405/awesome-skills/commit/89507ffd70a1850038e007ed8a80caa16422b0ea)（2026-11-30）
 >
 > **17** 个技能 · **80** 个工具别名 · 原创 2 个（`handoff`、`shell-review`），其余 15 个收录自上游。
 >
