@@ -24,14 +24,14 @@ Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH
 <div class="awesome-download">
 <div class="download-info">
 <div class="download-eyebrow">Latest release</div>
-<div class="download-title">v0.3.0 预构建包</div>
-<div class="download-meta">2.7 MB · 2026-11-30 · 无需 clone / 打包</div>
-<a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.3.0" target="_blank" rel="noopener">release notes ↗</a> · <a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases" target="_blank" rel="noopener">所有版本</a>
+<div class="download-title">v0.4.0 预构建包</div>
+<div class="download-meta">26.7 MB · 2026-11-30 · 无需 clone / 打包</div>
+<a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.4.0" target="_blank" rel="noopener">release notes ↗</a> · <a class="download-release-link no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases" target="_blank" rel="noopener">所有版本</a>
 </div>
 <div class="download-actions">
-  <a class="download-btn no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.3.0/awesome-skills-0.3.0.tar.gz" title="下载 awesome-skills-0.3.0.tar.gz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载 .tar.gz</a>
-  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.3.0/awesome-skills-0.3.0.tar.gz.sha256" title="下载 awesome-skills-0.3.0.tar.gz.sha256">SHA-256</a>
-  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.3.0/awesome-skills-0.3.0.zip" title="下载 awesome-skills-0.3.0.zip">.zip</a>
+  <a class="download-btn no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.4.0/awesome-skills-0.4.0.tar.gz" title="下载 awesome-skills-0.4.0.tar.gz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>下载 .tar.gz</a>
+  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.4.0/awesome-skills-0.4.0.tar.gz.sha256" title="下载 awesome-skills-0.4.0.tar.gz.sha256">SHA-256</a>
+  <a class="download-btn secondary no-styling" href="https://github.com/ZJZ0405/awesome-skills/releases/download/v0.4.0/awesome-skills-0.4.0.zip" title="下载 awesome-skills-0.4.0.zip">.zip</a>
 </div>
 </div>
 <!-- awesome-skills:download:end -->
@@ -123,9 +123,9 @@ skills/<name>/
 覆盖画图、论文阅读、实验分析、前端、MCP、测试和交接这些方向。下面的清单直接取上游 `catalog.json`，描述保留英文原文，方便和仓库里的 `SKILL.md` 对照。
 
 <!-- awesome-skills:catalog:start -->
-> 数据源：[awesome-skills](https://github.com/ZJZ0405/awesome-skills) [`v0.3.0`](https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.3.0) · 最近提交 [`360848d`](https://github.com/ZJZ0405/awesome-skills/commit/360848d6a4aa6ad957cd1b35d763ac9bc5f7db06)（2026-11-30）
+> 数据源：[awesome-skills](https://github.com/ZJZ0405/awesome-skills) [`v0.4.0`](https://github.com/ZJZ0405/awesome-skills/releases/tag/v0.4.0) · 最近提交 [`ab6b594`](https://github.com/ZJZ0405/awesome-skills/commit/ab6b5946b321db705c37741c2d00e05c2bfcca7a)（2026-11-30）
 >
-> **19** 个技能 · **80** 个工具别名 · 原创 2 个（`handoff`、`shell-review`），其余 17 个收录自上游。
+> **17** 个技能 · **80** 个工具别名 · 原创 2 个（`handoff`、`shell-review`），其余 15 个收录自上游。
 >
 > 本段由 `pnpm sync:skills` 自动生成，请勿手改。
 
@@ -141,7 +141,6 @@ skills/<name>/
 | [`mcp-builder`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/mcp-builder) | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs… | Apache-2.0 |
 | [`nature-reader`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/nature-reader) | Create source-grounded Chinese-English paper readers with aligned text, figures… | Apache-2.0 |
 | [`nature-shared`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/nature-shared) | Internal shared-reference support package for installed Nature Skills, including… | Apache-2.0 |
-| [`openresearch`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/openresearch) | Run local-first research workflows with the OpenResearch (orx) harness: create projects… | MIT |
 | [`results-analysis`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/results-analysis) | This skill should be used when the user asks to "analyze experimental results", "run… | MIT |
 | [`results-report`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/results-report) | This skill should be used when the user asks to "write an experiment report"… | MIT |
 | [`shell-review`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/shell-review) | Review shell scripts for destructive commands, quoting and portability bugs, and… | MIT |
@@ -149,7 +148,6 @@ skills/<name>/
 | [`statistical-analysis`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/statistical-analysis) | Guided statistical analysis for research data - test selection, assumption checking… | MIT |
 | [`status-report`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/status-report) | Generate a status report with KPIs, risks, and action items. Use when writing a weekly… | Apache-2.0 |
 | [`webapp-testing`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/webapp-testing) | Toolkit for interacting with and testing local web applications using Playwright.… | Apache-2.0 |
-| [`who-ate-my-flops`](https://github.com/ZJZ0405/awesome-skills/tree/main/skills/who-ate-my-flops) | Diagnose and optimize end-to-end PyTorch training or inference performance with a… | Apache-2.0 |
 <!-- awesome-skills:catalog:end -->
 
 ## 加自己的技能
