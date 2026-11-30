@@ -2,8 +2,8 @@
 title: "awesome-skills 使用说明：一个仓库带走所有 agent 技能"
 published: 2026-10-26
 updated: 2026-11-30
-description: "从打包、校验到离线安装：把同一套 agent 技能接进 Claude Code、Codex、Cursor、DSH 等工具，并让这份说明跟着上游仓库自动更新。"
-tags: [Agent Skills, 工具链, 离线安装, GitHub Actions]
+description: "从打包、校验到离线安装：把同一套 agent 技能接进 Claude Code、Codex、Cursor、DSH 等工具，并用离线 payload 配好远程 Linux 的 bash 环境。"
+tags: [Agent Skills, 工具链, 离线安装, Bash, 终端, GitHub Actions]
 category: Tools
 draft: false
 ---
@@ -12,7 +12,9 @@ draft: false
 
 Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH 和另外十几个工具共享 `~/.agents/skills`。同一个技能想在每个工具里都能用，就得在每个目录各放一份。awesome-skills 的做法是先把技能装进共享 hub，再按各工具目录建软链或复制；`--tool auto` 会扫描本机，把认得出的 agent 一次接上。
 
-安装器本身不联网，也不需要 Node、Python 或 npm。打包好的 tar.gz 拷进内网机器就能装。
+技能安装器本身不联网，也不需要 Node、Python 或 npm。打包好的 tar.gz 拷进内网机器就能装。
+
+从 v0.6.0 起，仓库还多了一个**可选的 bash 环境安装器**：`awesome-skills bash` 会给远程 Linux 的 bash 配上 starship、fzf、zoxide、bash-completion，需要时再加 ble.sh。它和技能安装分开，支持 `--offline` 读取 release 包内置的 x86_64/aarch64 payload，服务器不联网也能装。
 
 ## 30 秒上手
 
@@ -36,7 +38,7 @@ Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH
 </div>
 <!-- awesome-skills:download:end -->
 
-GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
+> v0.6.0 起，预构建包还包含 x86_64/aarch64 的 bash 离线 payload，所以体积约 44 MB；只安装技能时不受影响。GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
 
 ### 校验、解压、安装
 
@@ -56,13 +58,70 @@ git clone https://github.com/ZJZ0405/awesome-skills.git
 cd awesome-skills
 ./scripts/pack.sh
 ls dist/
-# awesome-skills-0.1.1.tar.gz
-# awesome-skills-0.1.1.tar.gz.sha256
+# awesome-skills-<version>.tar.gz
+# awesome-skills-<version>.tar.gz.sha256
 ```
 
 `pack.sh` 会排除 `.git`、`dist/`、`__pycache__` 和本机安装目录；加 `--zip` 可以额外生成 zip。版本号取自仓库根目录的 `VERSION`，所以文件名会随版本变。把这两个文件拷到离线机器后，执行的仍是上面的校验、解压、安装命令。
 
+如果还想把 bash 离线 payload 一起打包，先在联网机器生成：
+
+```sh
+sh scripts/fetch-bash-offline.sh --all
+./scripts/pack.sh
+```
+
 > 已经 clone 了仓库的话，也可以直接运行 `./install.sh --tool auto`，安装过程同样不联网。
+
+## 可选：bash 环境（支持离线）
+
+<div class="awesome-download">
+<div class="download-info">
+<div class="download-eyebrow">Optional · Bash environment</div>
+<div class="download-title">starship + fzf + zoxide + bash-completion</div>
+<div class="download-meta">VS Code 安全组合 · --with-ble 加语法高亮/自动建议 · 支持 --offline</div>
+</div>
+<div class="download-actions">
+<a class="download-btn no-styling" href="https://github.com/ZJZ0405/awesome-skills/tree/main/shell/bash" target="_blank" rel="noopener">使用说明 ↗</a>
+</div>
+</div>
+
+这是和技能安装分开的可选命令：默认给远程 Linux 的 bash 配置
+**bash-completion + fzf + zoxide + starship**，对 VS Code 的 shell integration
+最安全；加 `--with-ble` 才会安装 ble.sh（语法高亮、自动建议，最接近 zsh）。
+
+### 离线安装
+
+v0.6.0 的 release 包已经包含 x86_64 和 aarch64 的离线 payload。解压后直接：
+
+```sh
+./bin/awesome-skills bash --offline --with-ble
+```
+
+`--offline` 会先校验 `shell/bash/offline/<arch>/manifest.tsv` 里每个文件的
+SHA-256，再把 starship、fzf、zoxide、bash-completion 和可选的 ble.sh 复制到
+`~/.local`。整个过程不需要包管理器、curl、git 或 make，也不需要 sudo。服务器
+只有 USB 或内网共享时，也可以指定外部目录：
+
+```sh
+./bin/awesome-skills bash --offline=/media/usb/bash-offline/x86_64
+```
+
+### 在线安装
+
+联网机器上不需要 payload：
+
+```sh
+./bin/awesome-skills bash                 # 默认组合
+./bin/awesome-skills bash --with-ble      # 加 ble.sh
+./bin/awesome-skills bash --config-only   # 只写配置，不装工具
+./bin/awesome-skills bash --status
+./bin/awesome-skills bash --uninstall
+```
+
+它只会在 `~/.bashrc` 末尾追加一段带标记的配置，修改前备份；已有的
+`~/.config/starship.toml` 不会被覆盖；不会改登录 shell，也不会动
+`~/.agents/.awesome-skills/manifest.tsv` 里的技能清单。
 
 ## 常用命令
 
@@ -80,6 +139,9 @@ ls dist/
 | 看工具别名与路径 | `./bin/awesome-skills tools [--detected]` |
 | 自检 | `./bin/awesome-skills doctor` |
 | 卸载 | `./bin/awesome-skills uninstall --tool cursor` / `--all` |
+| 配好 bash 交互环境 | `./bin/awesome-skills bash` |
+| 离线装 bash 环境 | `./bin/awesome-skills bash --offline --with-ble` |
+| 查看 / 卸载 bash 配置 | `./bin/awesome-skills bash --status` / `--uninstall` |
 
 `--force` 不是静默覆盖：旧内容会先移到备份目录。`uninstall` 也只删清单里记录过的路径。
 
@@ -198,7 +260,7 @@ python3 scripts/sync_upstreams.py --prune            # 清理上游已删除的�
 - 用 `--force` 前想清楚备份在哪；
 - 卸载用 `uninstall`，不要手工 `rm -rf` 一堆 skills 目录。
 
-安装器没有网络代码，这一点比“安装时顺手拉个最新版”更适合内网。
+技能安装路径没有网络代码，这一点比“安装时顺手拉个最新版”更适合内网。bash 环境是独立可选命令：在线模式会访问软件源和 GitHub；`--offline` 只读本地 payload，`--config-only` 完全不联网。
 
 ## 这份说明怎么保持更新
 
