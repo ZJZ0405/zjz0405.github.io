@@ -38,7 +38,7 @@ Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH
 </div>
 <!-- awesome-skills:download:end -->
 
-> v0.7 起，预构建包还包含 x86_64/aarch64 的 bash、rtk 和 worktrunk payload，所以体积约 93 MB；只安装技能时不受影响。GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
+> v0.8 起，预构建包还包含 x86_64/aarch64 的 bash、rtk 和 worktrunk payload，以及完整的 who-ate-my-flops 源码，所以体积约 93 MB；只安装技能时不受影响。GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
 
 ### 校验、解压、安装
 
@@ -165,9 +165,9 @@ ble/contrib/integration: failed to find "fzf" base directory
 `~/.config/starship.toml` 不会被覆盖；不会改登录 shell，也不会动
 `~/.agents/.awesome-skills/manifest.tsv` 里的技能清单。
 
-## 可选：rtk / worktrunk / OpenResearch
+## 可选：rtk / worktrunk / OpenResearch / who-ate-my-flops
 
-`extras/` 把三个独立工具也收进了同一个仓库。它们不通过 `skills/` 安装器，
+`extras/` 把四个独立工具/源码包也收进了同一个仓库。它们不通过 `skills/` 安装器，
 由 `awesome-skills extras` 单独管理；也可以在装技能时用 `--with-extras` 顺带装。
 
 | 工具 | 版本 | 做什么 | 安装后可选初始化 |
@@ -175,12 +175,14 @@ ble/contrib/integration: failed to find "fzf" base directory
 | [`rtk`](https://github.com/rtk-ai/rtk) | 1.2.1 | 把 git、测试、日志输出压缩成省 token 的形式 | `rtk init --global` |
 | [`worktrunk`](https://github.com/max-sixty/worktrunk) | 0.83.0 | git worktree 管理，`wt switch` 切换目录 | `wt config shell install` |
 | [`OpenResearch`](https://github.com/alphaXiv/OpenResearch) | 源码 | 研究 harness / workspace 的完整源码 | 按上游 pnpm + cargo 流程构建 |
+| [`who-ate-my-flops`](https://github.com/OpenPerfAgent/who-ate-my-flops) | 0.1.0 | PyTorch 性能诊断/优化插件，完整源码 | Claude Code / Codex 插件市场 |
 
 ```sh
 ./bin/awesome-skills extras list
 ./bin/awesome-skills extras install rtk,worktrunk
 ./bin/awesome-skills extras install openresearch          # 只复制源码
 ./bin/awesome-skills extras install openresearch --build  # pnpm + cargo 构建
+./bin/awesome-skills extras install who-ate-my-flops      # 完整插件源码
 
 # 装技能时顺带装
 ./install.sh --tool auto --with-extras rtk,worktrunk
@@ -196,8 +198,21 @@ x86_64/aarch64 payload，安装时逐个校验 SHA-256，不需要网络。OpenR
 上游的 `pnpm install && pnpm build` 和 `cargo build --release`，需要对应工具链，
 并且可能访问依赖源。
 
-`rtk init --global`、`wt config shell install` 这类会改 agent/shell 配置的命令
-安装器不会自动执行，需要你确认后再跑。
+who-ate-my-flops 默认复制完整插件到
+`~/.local/share/awesome-skills/who-ate-my-flops`，然后按它自己的插件市场流程安装：
+
+```text
+# Claude Code
+/plugin marketplace add ~/.local/share/awesome-skills/who-ate-my-flops
+/plugin install who-ate-my-flops@openperfagent
+
+# Codex
+codex plugin marketplace add ~/.local/share/awesome-skills/who-ate-my-flops
+codex plugin add who-ate-my-flops@openperfagent
+```
+
+`rtk init --global`、`wt config shell install`、插件市场安装这类会改
+agent/shell 配置的步骤，安装器不会自动执行，需要你确认后再跑。
 
 ## 常用命令
 
@@ -221,6 +236,7 @@ x86_64/aarch64 payload，安装时逐个校验 SHA-256，不需要网络。OpenR
 | 装 rtk / worktrunk | `./bin/awesome-skills extras install rtk,worktrunk` |
 | 装技能时顺带装 extras | `./install.sh --tool auto --with-extras rtk,worktrunk` |
 | 暂存 / 构建 OpenResearch | `./bin/awesome-skills extras install openresearch [--build]` |
+| 暂存 who-ate-my-flops | `./bin/awesome-skills extras install who-ate-my-flops` |
 
 `--force` 不是静默覆盖：旧内容会先移到备份目录。`uninstall` 也只删清单里记录过的路径。
 
