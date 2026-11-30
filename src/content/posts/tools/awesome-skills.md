@@ -90,6 +90,39 @@ sh scripts/fetch-bash-offline.sh --all
 **bash-completion + fzf + zoxide + starship**，对 VS Code 的 shell integration
 最安全；加 `--with-ble` 才会安装 ble.sh（语法高亮、自动建议，最接近 zsh）。
 
+### 这些工具分别做什么
+
+它没有换掉 bash，而是给原生 bash 补了几块能力：
+
+| 工具 | 解决什么问题 | 常用操作 |
+| :--- | :--- | :--- |
+| **bash-completion** | 命令、选项、参数、分支名的 Tab 补全 | `git checkout <Tab>`、`ssh <Tab>`、`systemctl <Tab>` |
+| **fzf** | 模糊查找器，可以筛历史、文件或任意 stdin | `Ctrl-R` 搜历史、`Ctrl-T` 插入文件路径、`Alt-C` 跳目录、`git branch \| fzf` |
+| **zoxide** | 记住常去的目录，按频率和最近使用跳转 | `z api`、`z src util`、`zi`（用 fzf 交互选择） |
+| **starship** | 只负责提示符：目录、git 分支/脏状态、语言版本、命令耗时、退出码 | 打开终端自动显示；改 `~/.config/starship.toml` |
+| **ble.sh** | 增强 bash 的行编辑器：语法高亮、历史自动建议、补全菜单、vi 模式 | `--with-ble` 开启；高级配置放 `~/.blerc` |
+
+几个容易混淆的点：
+
+- **bash-completion 是 Tab 补全，fzf 是模糊搜索**。前者确定、按前缀；后者交互、
+  可以只输入片段。常用组合是 Tab 补全命令，`Ctrl-R` 用 fzf 找历史。
+- **zoxide 只记目录**，不搜文件。它和 fzf 配合时，`zi` 会弹出目录选择器。
+- **starship 只画提示符**，不做补全、不执行命令；换个 shell 也还是同一份配置。
+- **ble.sh 接管的是 bash 的行编辑**，所以它能做语法高亮和自动建议，但也更容易
+  和 VS Code 的 shell integration 抢钩子。默认不开，需要时再 `--with-ble`。
+
+一个日常组合大概是这样：
+
+```sh
+z api                  # 跳到最近常去的 api 目录
+Ctrl-R                 # 输入 pytest，模糊搜索历史命令
+Ctrl-T                 # 在当前命令里插入文件路径
+git checkout <Tab>     # 补全本地分支
+```
+
+提示符会同时显示当前分支、是否有未提交修改、Python/Node 版本和上一条命令耗时。
+加了 `--with-ble` 后，输入命令时还会出现灰色历史建议，以及更明显的补全菜单。
+
 ### 离线安装
 
 当前的 release 包（v0.6.1 起）已经包含 x86_64 和 aarch64 的离线 payload。
