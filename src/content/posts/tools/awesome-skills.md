@@ -38,7 +38,7 @@ Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH
 </div>
 <!-- awesome-skills:download:end -->
 
-> v0.6 系列起，预构建包还包含 x86_64/aarch64 的 bash 离线 payload，所以体积约 44 MB；只安装技能时不受影响。GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
+> v0.7 起，预构建包还包含 x86_64/aarch64 的 bash、rtk 和 worktrunk payload，所以体积约 93 MB；只安装技能时不受影响。GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
 
 ### 校验、解压、安装
 
@@ -165,6 +165,40 @@ ble/contrib/integration: failed to find "fzf" base directory
 `~/.config/starship.toml` 不会被覆盖；不会改登录 shell，也不会动
 `~/.agents/.awesome-skills/manifest.tsv` 里的技能清单。
 
+## 可选：rtk / worktrunk / OpenResearch
+
+`extras/` 把三个独立工具也收进了同一个仓库。它们不通过 `skills/` 安装器，
+由 `awesome-skills extras` 单独管理；也可以在装技能时用 `--with-extras` 顺带装。
+
+| 工具 | 版本 | 做什么 | 安装后可选初始化 |
+| :--- | :--- | :--- | :--- |
+| [`rtk`](https://github.com/rtk-ai/rtk) | 1.2.1 | 把 git、测试、日志输出压缩成省 token 的形式 | `rtk init --global` |
+| [`worktrunk`](https://github.com/max-sixty/worktrunk) | 0.83.0 | git worktree 管理，`wt switch` 切换目录 | `wt config shell install` |
+| [`OpenResearch`](https://github.com/alphaXiv/OpenResearch) | 源码 | 研究 harness / workspace 的完整源码 | 按上游 pnpm + cargo 流程构建 |
+
+```sh
+./bin/awesome-skills extras list
+./bin/awesome-skills extras install rtk,worktrunk
+./bin/awesome-skills extras install openresearch          # 只复制源码
+./bin/awesome-skills extras install openresearch --build  # pnpm + cargo 构建
+
+# 装技能时顺带装
+./install.sh --tool auto --with-extras rtk,worktrunk
+
+./bin/awesome-skills extras status
+./bin/awesome-skills extras uninstall rtk,worktrunk
+```
+
+rtk/worktrunk 的二进制来自 `extras/manifest.tsv`，预构建包已经带了
+x86_64/aarch64 payload，安装时逐个校验 SHA-256，不需要网络。OpenResearch 默认
+只把 `vendor/OpenResearch` 的完整源码复制到
+`~/.local/share/awesome-skills/openresearch`，不构建、不联网；`--build` 才会运行
+上游的 `pnpm install && pnpm build` 和 `cargo build --release`，需要对应工具链，
+并且可能访问依赖源。
+
+`rtk init --global`、`wt config shell install` 这类会改 agent/shell 配置的命令
+安装器不会自动执行，需要你确认后再跑。
+
 ## 常用命令
 
 | 想做的事 | 命令 |
@@ -184,6 +218,9 @@ ble/contrib/integration: failed to find "fzf" base directory
 | 配好 bash 交互环境 | `./bin/awesome-skills bash` |
 | 离线装 bash 环境 | `./bin/awesome-skills bash --offline --with-ble` |
 | 查看 / 卸载 bash 配置 | `./bin/awesome-skills bash --status` / `--uninstall` |
+| 装 rtk / worktrunk | `./bin/awesome-skills extras install rtk,worktrunk` |
+| 装技能时顺带装 extras | `./install.sh --tool auto --with-extras rtk,worktrunk` |
+| 暂存 / 构建 OpenResearch | `./bin/awesome-skills extras install openresearch [--build]` |
 
 `--force` 不是静默覆盖：旧内容会先移到备份目录。`uninstall` 也只删清单里记录过的路径。
 
@@ -302,7 +339,7 @@ python3 scripts/sync_upstreams.py --prune            # 清理上游已删除的�
 - 用 `--force` 前想清楚备份在哪；
 - 卸载用 `uninstall`，不要手工 `rm -rf` 一堆 skills 目录。
 
-技能安装路径没有网络代码，这一点比“安装时顺手拉个最新版”更适合内网。bash 环境是独立可选命令：在线模式会访问软件源和 GitHub；`--offline` 只读本地 payload，`--config-only` 完全不联网。
+技能安装路径没有网络代码，这一点比“安装时顺手拉个最新版”更适合内网。bash 环境是独立可选命令：在线模式会访问软件源和 GitHub；`--offline` 只读本地 payload，`--config-only` 完全不联网。extras 里的 rtk/worktrunk 从本地校验过的 payload 安装；只有 OpenResearch 的 `--build` 会运行 pnpm/cargo，可能访问依赖源。
 
 ## 这份说明怎么保持更新
 
