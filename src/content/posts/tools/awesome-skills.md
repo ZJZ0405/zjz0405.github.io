@@ -14,7 +14,7 @@ Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH
 
 技能安装器本身不联网，也不需要 Node、Python 或 npm。打包好的 tar.gz 拷进内网机器就能装。
 
-从 v0.6.0 起，仓库还多了一个**可选的 bash 环境安装器**：`awesome-skills bash` 会给远程 Linux 的 bash 配上 starship、fzf、zoxide、bash-completion，需要时再加 ble.sh。它和技能安装分开，支持 `--offline` 读取 release 包内置的 x86_64/aarch64 payload，服务器不联网也能装。
+从 v0.6 系列起，仓库还多了一个**可选的 bash 环境安装器**：`awesome-skills bash` 会给远程 Linux 的 bash 配上 starship、fzf、zoxide、bash-completion，需要时再加 ble.sh。它和技能安装分开，支持 `--offline` 读取 release 包内置的 x86_64/aarch64 payload，服务器不联网也能装。
 
 ## 30 秒上手
 
@@ -38,7 +38,7 @@ Claude Code 读 `~/.claude/skills`，Cursor 读 `~/.cursor/skills`，Codex、DSH
 </div>
 <!-- awesome-skills:download:end -->
 
-> v0.6.0 起，预构建包还包含 x86_64/aarch64 的 bash 离线 payload，所以体积约 44 MB；只安装技能时不受影响。GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
+> v0.6 系列起，预构建包还包含 x86_64/aarch64 的 bash 离线 payload，所以体积约 44 MB；只安装技能时不受影响。GitHub 下载慢或打不开时，直接用下面的「自己打包」流程。
 
 ### 校验、解压、安装
 
@@ -92,7 +92,8 @@ sh scripts/fetch-bash-offline.sh --all
 
 ### 离线安装
 
-v0.6.0 的 release 包已经包含 x86_64 和 aarch64 的离线 payload。解压后直接：
+当前的 release 包（v0.6.1 起）已经包含 x86_64 和 aarch64 的离线 payload。
+解压后直接：
 
 ```sh
 ./bin/awesome-skills bash --offline --with-ble
@@ -100,8 +101,16 @@ v0.6.0 的 release 包已经包含 x86_64 和 aarch64 的离线 payload。解压
 
 `--offline` 会先校验 `shell/bash/offline/<arch>/manifest.tsv` 里每个文件的
 SHA-256，再把 starship、fzf、zoxide、bash-completion 和可选的 ble.sh 复制到
-`~/.local`。整个过程不需要包管理器、curl、git 或 make，也不需要 sudo。服务器
-只有 USB 或内网共享时，也可以指定外部目录：
+`~/.local`。整个过程不需要包管理器、curl、git 或 make，也不需要 sudo。
+
+v0.6.1 起，payload 还包含 fzf 的 shell 集成文件，并在 `.bashrc` 里设置
+`_ble_contrib_fzf_base`，避免旧版 ble.sh 报：
+
+```text
+ble/contrib/integration: failed to find "fzf" base directory
+```
+
+服务器只有 USB 或内网共享时，也可以指定外部目录：
 
 ```sh
 ./bin/awesome-skills bash --offline=/media/usb/bash-offline/x86_64
