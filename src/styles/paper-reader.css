@@ -1,0 +1,221 @@
+/* --------------------------------------------------------------------------
+   Paper reader: bilingual paragraph pairs, figures, tables, equations
+   Used by src/content/posts/llm-engine/minimax-m4.md
+   -------------------------------------------------------------------------- */
+
+.custom-md .bilingual-pair,
+.custom-md .paper-figure,
+.custom-md .paper-table,
+.custom-md .paper-equation {
+    scroll-margin-top: 5.5rem;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Paragraph pair ---------------------------------------------------------- */
+.custom-md .bilingual-pair {
+    margin: 1.65rem 0;
+    padding-left: 0.95rem;
+    border-left: 2px solid var(--line-divider);
+    transition: border-color 0.2s ease;
+}
+
+.custom-md .bilingual-pair:hover {
+    border-left-color: var(--primary);
+}
+
+.custom-md .bilingual-meta {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.25rem;
+}
+
+.custom-md .bilingual-source {
+    font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    color: inherit;
+    opacity: 0.38;
+    user-select: none;
+}
+
+.custom-md .bilingual-pair .lang-block {
+    border-radius: 0.65rem;
+}
+
+.custom-md .bilingual-pair .lang-en {
+    margin-bottom: 0.55rem;
+    padding: 0.5rem 0.75rem 0.55rem;
+    background: var(--btn-regular-bg);
+    color: inherit;
+    font-size: 0.9em;
+    line-height: 1.78;
+    opacity: 0.9;
+}
+
+.custom-md .bilingual-pair .lang-zh {
+    padding: 0.1rem 0.05rem 0.1rem;
+    font-size: 1em;
+    line-height: 1.88;
+}
+
+.custom-md .bilingual-lang-label {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0.3rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--primary);
+    opacity: 0.7;
+}
+
+.custom-md .lang-en .bilingual-lang-label {
+    color: inherit;
+    opacity: 0.45;
+}
+
+.custom-md .bilingual-pair .lang-block > p:first-of-type {
+    margin-top: 0;
+}
+
+.custom-md .bilingual-pair .lang-block > p:last-of-type {
+    margin-bottom: 0;
+}
+
+.custom-md .bilingual-pair .lang-block ul,
+.custom-md .bilingual-pair .lang-block ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+}
+
+.custom-md .bilingual-pair .lang-block li {
+    margin: 0.2rem 0;
+}
+
+html[data-post-lang="zh"] .custom-md .bilingual-pair {
+    border-left-color: color-mix(in oklch, var(--primary) 55%, transparent);
+}
+
+/* Figures, tables and equations ------------------------------------------ */
+.custom-md .paper-figure,
+.custom-md .paper-table,
+.custom-md .paper-equation {
+    margin: 2.2rem 0;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--line-divider);
+    border-radius: var(--radius-large);
+    background: var(--card-bg);
+}
+
+.custom-md .paper-figure-head,
+.custom-md .paper-table-head,
+.custom-md .paper-equation-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.7rem;
+}
+
+.custom-md .paper-figure-title,
+.custom-md .paper-table-title,
+.custom-md .paper-equation-label {
+    font-size: 0.93rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: inherit;
+}
+
+.custom-md .paper-figure-source,
+.custom-md .paper-table-source,
+.custom-md .paper-equation-source {
+    flex-shrink: 0;
+    font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+    color: inherit;
+    opacity: 0.38;
+    user-select: none;
+}
+
+.custom-md .paper-media {
+    border-radius: calc(var(--radius-large) - 0.35rem);
+    overflow: hidden;
+    background: #fff;
+    padding: 0.35rem;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.custom-md .paper-media-wide,
+.custom-md .paper-media-equation {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.custom-md .paper-media-equation {
+    padding: 0.55rem 0.75rem;
+}
+
+.custom-md .paper-media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: calc(var(--radius-large) - 0.55rem);
+}
+
+.custom-md .paper-media-wide img {
+    min-width: 680px;
+}
+
+.custom-md .paper-media-equation img {
+    min-width: 620px;
+}
+
+.custom-md .paper-caption {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--line-divider);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: inherit;
+}
+
+.custom-md .paper-caption.lang-en {
+    opacity: 0.68;
+}
+
+.custom-md .paper-caption p {
+    margin: 0.2rem 0 0;
+}
+
+.custom-md .paper-caption .bilingual-lang-label {
+    margin-bottom: 0.15rem;
+}
+
+@media (max-width: 768px) {
+    .custom-md .paper-figure,
+    .custom-md .paper-table,
+    .custom-md .paper-equation {
+        padding: 0.75rem;
+    }
+
+    .custom-md .paper-media-wide img {
+        min-width: 560px;
+    }
+
+    .custom-md .paper-media-equation img {
+        min-width: 560px;
+    }
+
+    .custom-md .paper-figure-head,
+    .custom-md .paper-table-head,
+    .custom-md .paper-equation-meta {
+        align-items: flex-start;
+    }
+}
