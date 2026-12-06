@@ -198,6 +198,14 @@ html[data-post-lang="zh"] .custom-md .bilingual-pair {
     margin-bottom: 0.15rem;
 }
 
+.custom-md .paper-caption .paper-table-note {
+    margin-top: 0.45rem;
+    padding-top: 0.4rem;
+    border-top: 1px dotted var(--line-divider);
+    font-size: 0.95em;
+    opacity: 0.85;
+}
+
 @media (max-width: 768px) {
     .custom-md .paper-figure,
     .custom-md .paper-table,
